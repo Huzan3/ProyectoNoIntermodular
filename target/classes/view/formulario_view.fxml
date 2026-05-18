@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="daw.code.controller.FormularioController"
+      spacing="0" stylesheets="@../styles/style.css">
+
+    <!-- Cabecera del formulario -->
+    <HBox styleClass="form-header" alignment="CENTER_LEFT">
+        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+        <Label fx:id="lblTituloForm" text="Añadir Videojuego" styleClass="form-title"/>
+    </HBox>
+
+    <!-- Contenido del formulario -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+        <GridPane hgap="15" vgap="12" styleClass="form-grid">
+            <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+
+            <!-- Fila 1: Título y Desarrollador -->
+            <Label text="Título *" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtTitulo" promptText="Nombre del videojuego" GridPane.columnIndex="1"
+                       GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" styleClass="form-field"/>
+
+            <Label text="Desarrollador *" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtDesarrollador" promptText="Estudio / Publisher" GridPane.columnIndex="3"
+                       GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" styleClass="form-field"/>
+
+            <!-- Fila 2: Año y Género -->
+            <Label text="Año" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Spinner fx:id="spnAnio" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="120"/>
+
+            <Label text="Género" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="cmbGenero" GridPane.columnIndex="3" GridPane.rowIndex="1"
+                      prefWidth="180" styleClass="form-field"/>
+
+            <!-- Fila 3: Plataforma y Estado -->
+            <Label text="Plataforma" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtPlataforma" promptText="PC, PS5, Xbox, Switch..." GridPane.columnIndex="1"
+                       GridPane.rowIndex="2" GridPane.hgrow="ALWAYS" styleClass="form-field"/>
+
+            <Label text="Estado" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+            <ComboBox fx:id="cmbEstado" GridPane.columnIndex="3" GridPane.rowIndex="2"
+                      prefWidth="180" styleClass="form-field"/>
+
+            <!-- Fila 4: Puntuación y Horas -->
+            <Label text="Puntuación (0-10)" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <Spinner fx:id="spnPuntuacion" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="120"/>
+
+            <Label text="Horas jugadas" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtHoras" promptText="0.0" GridPane.columnIndex="3"
+                       GridPane.rowIndex="3" prefWidth="120" styleClass="form-field"/>
+
+            <!-- Fila 5: Descripción -->
+            <Label text="Descripción / Notas" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextArea fx:id="txtDescripcion" promptText="Notas personales sobre el juego..."
+                      GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.columnSpan="3"
+                      prefHeight="100" wrapText="true" styleClass="form-field"/>
+
+            <!-- Columnas -->
+            <columnConstraints>
+                <ColumnConstraints minWidth="140" maxWidth="140"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="140" maxWidth="140"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+        </GridPane>
+    </ScrollPane>
+
+    <!-- Botones -->
+    <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="form-footer">
+        <padding><Insets top="15" right="25" bottom="15" left="25"/></padding>
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" styleClass="btn-secondary"/>
+        <Button fx:id="btnGuardar" text="💾 Guardar" onAction="#onGuardar" styleClass="btn-success"/>
+    </HBox>
+</VBox>

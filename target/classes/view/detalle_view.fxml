@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="daw.code.controller.DetalleController"
+            stylesheets="@../styles/style.css">
+
+    <!-- Cabecera -->
+    <top>
+        <VBox styleClass="detail-header">
+            <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+            <Label fx:id="lblTitulo" text="" styleClass="detail-title"/>
+            <HBox spacing="20">
+                <Label fx:id="lblDesarrollador" styleClass="detail-sub"/>
+                <Label text="·" styleClass="detail-sub"/>
+                <Label fx:id="lblAnio" styleClass="detail-sub"/>
+                <Label text="·" styleClass="detail-sub"/>
+                <Label fx:id="lblPlataforma" styleClass="detail-sub"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Contenido -->
+    <center>
+        <SplitPane orientation="HORIZONTAL">
+
+            <!-- Panel izquierdo: info del juego -->
+            <VBox spacing="12" styleClass="detail-left-panel">
+                <padding><Insets top="20" right="15" bottom="20" left="20"/></padding>
+
+                <GridPane hgap="12" vgap="10">
+                    <Label text="Género:" styleClass="detail-field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label fx:id="lblGenero" styleClass="detail-field-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Estado:" styleClass="detail-field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="lblEstado" styleClass="estado-badge" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Puntuación:" styleClass="detail-field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label fx:id="lblPuntuacion" styleClass="detail-puntuacion" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Horas totales:" styleClass="detail-field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <Label fx:id="lblHoras" styleClass="detail-horas" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+
+                <Separator/>
+                <Label text="Descripción / Notas" styleClass="section-label"/>
+                <TextArea fx:id="txtDescripcion" VBox.vgrow="ALWAYS" wrapText="true"
+                          editable="false" styleClass="detail-textarea"/>
+
+                <!-- Registro rápido de partida -->
+                <Separator/>
+                <Label text="Registrar sesión de juego" styleClass="section-label"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Fecha:" styleClass="form-label-sm"/>
+                    <DatePicker fx:id="dpFecha" prefWidth="145"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Duración (h):" styleClass="form-label-sm"/>
+                    <TextField fx:id="txtDuracion" promptText="ej: 1.5" prefWidth="80" styleClass="form-field"/>
+                </HBox>
+                <TextArea fx:id="txtNotas" promptText="Notas de la sesión..." prefHeight="60"
+                          wrapText="true" styleClass="form-field"/>
+                <Button text="▶ Registrar partida" onAction="#onRegistrarPartida"
+                        styleClass="btn-success" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- Panel derecho: historial de partidas -->
+            <VBox spacing="10" styleClass="detail-right-panel">
+                <padding><Insets top="20" right="20" bottom="20" left="15"/></padding>
+                <Label text="Historial de partidas" styleClass="section-label"/>
+                <TableView fx:id="tablaPartidas" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colFecha" text="Fecha" prefWidth="110"/>
+                        <TableColumn fx:id="colDuracion" text="Horas" prefWidth="70"/>
+                        <TableColumn fx:id="colNotas" text="Notas" prefWidth="200"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Sin sesiones registradas" styleClass="placeholder-label"/>
+                    </placeholder>
+                </TableView>
+                <Button text="🗑️ Eliminar sesión" onAction="#onEliminarPartida"
+                        styleClass="btn-danger" maxWidth="Infinity"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- Pie -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" styleClass="form-footer">
+            <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+            <Button text="Cerrar" onAction="#onCerrar" styleClass="btn-secondary"/>
+        </HBox>
+    </bottom>
+</BorderPane>

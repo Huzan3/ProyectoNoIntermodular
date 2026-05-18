@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="daw.code.controller.MainController"
+            stylesheets="@../styles/style.css">
+
+    <!-- ===== CABECERA ===== -->
+    <top>
+        <VBox styleClass="header">
+            <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+            <Label text="🎮 GameManager" styleClass="app-title"/>
+            <Label text="Tu colección personal de videojuegos" styleClass="app-subtitle"/>
+        </VBox>
+    </top>
+
+    <!-- ===== CONTENIDO CENTRAL ===== -->
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="15" right="20" bottom="10" left="20"/></padding>
+
+            <!-- Barra de acciones -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por título..." prefWidth="220"
+                           onAction="#onBuscar" styleClass="search-field"/>
+                <Button text="🔍 Buscar" onAction="#onBuscar" styleClass="btn-secondary"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Estado:" styleClass="filter-label"/>
+                <ComboBox fx:id="cmbFiltroEstado" onAction="#onFiltrar" prefWidth="140"
+                          styleClass="combo-filter"/>
+                <Region prefWidth="20"/>
+                <Button fx:id="btnNuevo" text="➕ Nuevo" onAction="#onNuevo" styleClass="btn-success"/>
+                <Button fx:id="btnEditar" text="✏️ Editar" onAction="#onEditar" styleClass="btn-primary"/>
+                <Button fx:id="btnDetalle" text="📋 Detalle" onAction="#onVerDetalle" styleClass="btn-info"/>
+                <Button fx:id="btnEliminar" text="🗑️ Eliminar" onAction="#onEliminar" styleClass="btn-danger"/>
+            </HBox>
+
+            <!-- Tabla principal -->
+            <TableView fx:id="tablaVideojuegos" VBox.vgrow="ALWAYS" styleClass="main-table">
+                <columns>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="200"/>
+                    <TableColumn fx:id="colDesarrollador" text="Desarrollador" prefWidth="150"/>
+                    <TableColumn fx:id="colAnio" text="Año" prefWidth="60"/>
+                    <TableColumn fx:id="colGenero" text="Género" prefWidth="100"/>
+                    <TableColumn fx:id="colPlataforma" text="Plataforma" prefWidth="90"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                    <TableColumn fx:id="colPuntuacion" text="Nota" prefWidth="50"/>
+                    <TableColumn fx:id="colHoras" text="Horas" prefWidth="65"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay videojuegos en tu colección. ¡Añade el primero!" styleClass="placeholder-label"/>
+                </placeholder>
+            </TableView>
+
+            <!-- Panel de estadísticas -->
+            <HBox spacing="0" styleClass="stats-bar">
+                <HBox styleClass="stat-item" HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="2">
+                        <Label text="Total de juegos" styleClass="stat-label"/>
+                        <Label fx:id="lblTotalJuegos" text="0" styleClass="stat-value"/>
+                    </VBox>
+                </HBox>
+                <Separator orientation="VERTICAL"/>
+                <HBox styleClass="stat-item" HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="2">
+                        <Label text="Completados" styleClass="stat-label"/>
+                        <Label fx:id="lblCompletados" text="0" styleClass="stat-value-green"/>
+                    </VBox>
+                </HBox>
+                <Separator orientation="VERTICAL"/>
+                <HBox styleClass="stat-item" HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="2">
+                        <Label text="Horas totales" styleClass="stat-label"/>
+                        <Label fx:id="lblHorasTotales" text="0.0" styleClass="stat-value-blue"/>
+                    </VBox>
+                </HBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
